@@ -83,8 +83,54 @@ let item = ["diksha " , 1 , 8, true];
 // console.log(item.sort());  // not working 
 
 
-// array reference (Address) 
-console.log("abc" == "abc");
-console.log([1] === [1]);
-console.log([1] == [1]);
-console.log([] == []);
+// array reference (Address)      // when we compare array ele but they hold thier addresss that why they return 
+// value can be compare , address will be 
+// console.log("abc" == "abc");
+// console.log([1] === [1]);
+// console.log([1] == [1]);
+// console.log([] == []);
+
+
+// for(let i= 1 ; i<=15 ;i+2)
+//     {
+//         if(i%2 != 0)
+//         console.log(i);
+//     } 
+
+
+let h = [["om" , "Diksha" ,"Pradip"] , 
+         [ "Dhanu" , "Sanika" , "Suyog"]   ] ;
+
+//          for(let i= 0;i<h.length ;i++)
+//          {
+//             for(let j = 0 ; j<h[i].length ;j++)
+//             {
+//                 console.log(h[i][j]) ;
+//             }
+        //  }
+
+
+// for of loop 
+// let fruits = ["apple " , "BAnana" , "Chikoo" , "Litchi" ,"organe"];
+// for(i of fruits)
+// {
+//     console.log(i) ;
+// }
+
+// let str = "DikshaNichat" ;
+// for( i of str)
+// {
+//     console.log(i);
+// }
+
+
+// nested for of  
+// for(n of h)
+// {
+//     for(i of n)
+//     {
+//         console.log(i);
+//     }
+// }
+
+
