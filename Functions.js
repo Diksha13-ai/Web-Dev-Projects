@@ -204,6 +204,8 @@ let sum = function(a,b)
 
 // ************************************************
 // METHOD   perfrom on objects 
+
+// for ex : we use math function like random Math.Pi 
 let op = {
     pi : 100 , 
     add: function(a,b)
