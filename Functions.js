@@ -10,7 +10,7 @@ function fun_name (args 1 , agrs 2 , ....)
 {
 // code 
 
-return val ;
+return value ;
 } 
 
 // args =  define time 

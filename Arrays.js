@@ -133,4 +133,18 @@ let h = [["om" , "Diksha" ,"Pradip"] ,
 //     }
 // }
 
+// Array method *******************************************
+// forEach 
+let  arr =[1,2,4,5,7,8,6] ;
+// let print = function(el){
+//         console.log(el) ;
+// };
 
+// arr.forEach(print);
+
+
+// Map 
+let double = arr.map((el)=> {
+        return el*el ;
+});
+// console.log(double) ;

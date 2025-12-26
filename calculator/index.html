@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Advanced Calculator</title>
+
+<style>
+body {
+  background: #f2f2f2;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  font-family: Arial, sans-serif;
+}
+
+.calculator {
+  background: #1f1f1f;
+  padding: 20px;
+  border-radius: 20px;
+  width: 330px;
+}
+
+/* DISPLAY */
+.display-box {
+  background: white;
+  border-radius: 12px;
+  padding: 10px;
+  margin-bottom: 15px;
+}
+
+.history {
+  text-align: right;
+  color: #999;
+  font-size: 14px;
+  min-height: 18px;
+}
+
+.display {
+  width: 100%;
+  border: none;
+  font-size: 30px;
+  text-align: right;
+  outline: none;
+}
+
+/* BUTTONS */
+.buttons {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+}
+
+button {
+  height: 55px;
+  font-size: 17px;
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+}
+
+.gray { background: #4a4a4a; color: white; }
+.dark { background: #333; color: white; }
+.orange { background: #ff9500; color: white; }
+
+button:active {
+  transform: scale(0.95);
+}
+
+/* BIG BUTTONS */
+.equals {
+  grid-column: span 2;
+}
+
+.zero {
+  grid-column: span 2;
+}
+</style>
+</head>
+
+<body>
+
+<div class="calculator">
+  <!-- DISPLAY -->
+  <div class="display-box">
+    <div class="history" id="history"></div>
+    <input type="text" class="display" id="display" readonly>
+  </div>
+
+  <div class="buttons">
+    <!-- Memory -->
+    <button class="gray" onclick="memoryClear()">MC</button>
+    <button class="gray" onclick="memoryRecall()">MR</button>
+    <button class="gray" onclick="memoryAdd()">M+</button>
+    <button class="gray" onclick="memorySub()">M-</button>
+
+    <!-- Functions -->
+    <button class="gray" onclick="clearDisplay()">C</button>
+    <button class="gray" onclick="toggleSign()">+/-</button>
+    <button class="gray" onclick="percentage()">%</button>
+    <button class="gray" onclick="reciprocal()">1/x</button>
+
+    <!-- Power -->
+    <button class="gray" onclick="squareRoot()">√</button>
+    <button class="gray" onclick="square()">x²</button>
+    <button class="orange" onclick="append('/')">÷</button>
+    <button class="orange" onclick="append('*')">×</button>
+
+    <!-- Numbers -->
+    <button class="dark" onclick="append('7')">7</button>
+    <button class="dark" onclick="append('8')">8</button>
+    <button class="dark" onclick="append('9')">9</button>
+    <button class="orange" onclick="append('-')">−</button>
+
+    <button class="dark" onclick="append('4')">4</button>
+    <button class="dark" onclick="append('5')">5</button>
+    <button class="dark" onclick="append('6')">6</button>
+    <button class="orange" onclick="append('+')">+</button>
+
+    
+    <button class="dark" onclick="append('3')">3</button>
+    <button class="dark" onclick="append('2')">2</button>
+    <button class="dark" onclick="append('1')">1</button>
+      <button class="orange" onclick="append('.')">.</button>
+
+    <button class="dark" onclick="append('0')">0</button>
+    
+    <button class="dark" onclick="append('00')">00</button>
+
+    <button class="orange equals" onclick="calculate()">=</button>
+  </div>
+</div>
+
+<script>
+let display = document.getElementById("display");
+let history = document.getElementById("history");
+let memory = 0;
+
+function append(value) {
+  display.value += value;
+}
+
+function clearDisplay() {
+  display.value = "";
+  history.textContent = "";
+}
+
+function calculate() {
+  try {
+    history.textContent = display.value;
+    display.value = eval(display.value);
+  } catch {
+    display.value = "Error";
+  }
+}
+
+function toggleSign() {
+  if (display.value) {
+    display.value = display.value * -1;
+  }
+}
+
+function reciprocal() {
+  if (display.value && display.value != 0) {
+    history.textContent = "1 / " + display.value;
+    display.value = 1 / display.value;
+  }
+}
+
+function percentage() {
+  if (display.value) {
+    display.value = display.value / 100;
+  }
+}
+
+/* POWER FUNCTIONS */
+function square() {
+  if (!display.value) return;
+  history.textContent = display.value + "²";
+  display.value = display.value * display.value;
+}
+
+function squareRoot() {
+  if (!display.value) return;
+  history.textContent = "√(" + display.value + ")";
+  display.value = Math.sqrt(display.value);
+}
+
+/* MEMORY */
+function memoryClear() {
+  memory = 0;
+}
+
+function memoryRecall() {
+  display.value = memory;
+}
+
+function memoryAdd() {
+  if (display.value) memory += parseFloat(display.value);
+}
+
+function memorySub() {
+  if (display.value) memory -= parseFloat(display.value);
+}
+</script>
+
+</body>
+</html>
